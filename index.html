@@ -57,9 +57,13 @@ footer{background:#050B22;color:#9FB0DD;padding:30px 0;font-size:14.5px}footer .
 @media(max-width:960px){.hero .w,.tr{grid-template-columns:1fr}.fg{grid-template-columns:1fr 1fr}.req{grid-template-columns:1fr 1fr}.hero{padding-top:120px}section{padding:70px 0}nav .btn{display:none}}
 @media(max-width:560px){.fg,.req{grid-template-columns:1fr}.ft.big{grid-column:auto}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.js .rv{opacity:1}.shot .card{opacity:1}html{scroll-behavior:auto}}
+nav a.lg{text-decoration:none;cursor:pointer}nav a.lg:focus-visible,#up:focus-visible{outline:2px solid var(--bl);outline-offset:3px;border-radius:10px}
+#up{position:fixed;right:22px;bottom:22px;z-index:60;width:48px;height:48px;border-radius:50%;border:0;display:grid;place-items:center;cursor:pointer;color:#fff;background:linear-gradient(120deg,var(--bl),var(--sk));box-shadow:0 12px 28px -10px rgba(11,107,255,.65);opacity:0;visibility:hidden;transform:translateY(12px);transition:opacity .25s,transform .25s,visibility .25s}
+#up.show{opacity:1;visibility:visible;transform:none}#up:hover{transform:translateY(-3px)}#up svg{width:22px;height:22px}
+@media(max-width:600px){#up{right:14px;bottom:14px;width:44px;height:44px}}
 </style></head>
 <body>
-<header><div class="w"><nav aria-label="Main"><span class="lg"><img src="lucent-logo.png" alt="Lucent" width="36" height="36"><b>Lucent</b></span>
+<header><div class="w"><nav aria-label="Main"><a class="lg" href="#top" aria-label="Lucent, back to top"><img src="lucent-logo.png" alt="" width="36" height="36"><b>Lucent</b></a>
 <span class="bk"></span>
 <button id="th" aria-label="Switch theme">☀</button><a class="btn" href="#download">Download</a></nav></div></header>
 <main>
@@ -121,6 +125,7 @@ footer{background:#050B22;color:#9FB0DD;padding:30px 0;font-size:14.5px}footer .
 <div class="nt" id="nt"><b>Tip:</b> when the download finishes, open it from your browser's downloads. If Windows says “Windows protected your PC”, choose <b>More info › Run anyway</b>.</div>
 <div class="row"><button class="btn g" id="cx" type="button">Cancel</button></div></dialog>
 
+<button id="up" type="button" aria-label="Back to top" title="Back to top"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg></button>
 <script src="site-stats.js"></script>
 <script>
 const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
@@ -185,4 +190,13 @@ function start(r){
 $("#go").onclick=begin;$("#go2").onclick=begin;
 $("#cx").onclick=()=>dg.close();
 dg.addEventListener("close",()=>{if(timer){clearInterval(timer);timer=null}[$("#go"),$("#go2")].forEach(b=>b.disabled=false)});
-</script></body></html>
+</script><script>
+(function(){
+  var up=document.getElementById("up"),lg=document.querySelector("nav a.lg");
+  function toTop(e){if(e)e.preventDefault();window.scrollTo({top:0,behavior:"smooth"});if(history.replaceState)history.replaceState(null,"",location.pathname+location.search)}
+  function chk(){up.classList.toggle("show",window.scrollY>400)}
+  up.addEventListener("click",toTop);lg.addEventListener("click",toTop);
+  window.addEventListener("scroll",chk,{passive:true});chk();
+})();
+</script>
+</body></html>
